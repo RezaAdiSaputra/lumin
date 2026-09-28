@@ -1,31 +1,23 @@
-<section class="section" id="portfolio">
-  <div class="container">
-    <div class="section-heading">
-      <span class="eyebrow">Selected Works</span>
-      <h2 class="section-title">Projects That Speak.</h2>
-      <p class="section-copy">
-        Karya-karya terbaik LUMINTU Creative Visual — klik project untuk melihat detail dan galeri foto.
-      </p>
-    </div>
+<section class="section section--light" id="portfolio">
+  <div class="container container--narrow">
+    <h2 class="title-line" data-reveal>Our Works Portofolio</h2>
 
-    <!-- Filter Tabs Kategori -->
-    <div class="portfolio-filters" id="portfolio-filters">
+    <!-- Filter kategori (sesuai desain). Nilai data-filter harus sama dengan "category" di data/portfolio.json -->
+    <div class="portfolio-filters" id="portfolio-filters" data-reveal style="--d:100ms">
       <button class="pf-tab pf-tab--active" data-filter="all">All</button>
-      <button class="pf-tab" data-filter="Event Documentation">Event Documentation</button>
-      <button class="pf-tab" data-filter="Yearbook">Yearbook</button>
-      <button class="pf-tab" data-filter="3D Booth & Stage">3D Booth &amp; Stage</button>
-      <button class="pf-tab" data-filter="Creative Agency">Creative Agency</button>
+      <button class="pf-tab" data-filter="Documentation">Documentation</button>
+      <button class="pf-tab" data-filter="Creative Production">Creative Production</button>
+      <button class="pf-tab" data-filter="Digital Agency">Digital Agency</button>
       <button class="pf-tab" data-filter="Company Profile">Company Profile</button>
-      <button class="pf-tab" data-filter="Multimedia Production">Multimedia Production</button>
       <button class="pf-tab" data-filter="Event Organizer">Event Organizer</button>
+      <button class="pf-tab" data-filter="Exhibition Service">Exhibition Service</button>
     </div>
 
-    <!-- Grid portfolio dimuat otomatis dari data/portfolio.json -->
-    <div class="grid portfolio-grid" id="portfolio-grid">
-      <div class="project project--large portfolio-skeleton"></div>
-      <div class="project project--small portfolio-skeleton"></div>
-      <div class="project project--small portfolio-skeleton"></div>
-      <div class="project project--large portfolio-skeleton"></div>
+    <!-- Grid 3 kolom, dimuat otomatis dari data/portfolio.json -->
+    <div class="portfolio-grid" id="portfolio-grid">
+      <div class="project portfolio-skeleton"></div>
+      <div class="project portfolio-skeleton"></div>
+      <div class="project portfolio-skeleton"></div>
     </div>
   </div>
 </section>
@@ -41,7 +33,6 @@
       </svg>
     </button>
 
-    <!-- Gallery Area -->
     <div class="pmodal-gallery">
       <div class="pmodal-main-img-wrap">
         <img src="" alt="" class="pmodal-main-img" id="pmodalMainImg">
@@ -59,19 +50,14 @@
         </button>
         <div class="pmodal-counter" id="pmodalCounter">1 / 1</div>
       </div>
-
-      <!-- Thumbnails -->
       <div class="pmodal-thumbs" id="pmodalThumbs"></div>
     </div>
 
-    <!-- Detail Info -->
     <div class="pmodal-info">
       <span class="pmodal-category" id="pmodalCategory"></span>
       <h2 class="pmodal-title" id="pmodalTitle"></h2>
       <p class="pmodal-desc" id="pmodalDesc"></p>
-
       <div class="pmodal-meta" id="pmodalMeta"></div>
-
       <a href="https://wa.me/6285117730240?text=halo%20minlu%2C%20saya%20tertarik%20dengan%20layanan%20ini"
         target="_blank" rel="noopener noreferrer" class="btn btn--primary pmodal-cta" id="pmodalCta">
         Konsultasikan Project Ini

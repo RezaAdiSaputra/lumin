@@ -91,6 +91,15 @@ body::before {
     height: clamp(180px, 28vw, 320px);
     overflow: hidden;
     z-index: 0;
+    touch-action: pan-y;
+    /* scroll vertikal halaman tetap jalan, geser horizontal dipakai untuk slide */
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.bg-carousel.is-dragging {
+    cursor: grabbing;
 }
 
 .carousel-slide {
@@ -100,6 +109,8 @@ body::before {
     height: 100%;
     object-fit: cover;
     object-position: center center;
+    -webkit-user-drag: none;
+    pointer-events: none;
     opacity: 0;
     transition: opacity 1.2s ease;
 }
@@ -126,8 +137,17 @@ body::before {
     z-index: 4;
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-    transition: transform var(--transition), background var(--transition), border-color var(--transition), opacity var(--transition);
+    transition: transform var(--transition), background var(--transition), border-color var(--transition), opacity 0.5s ease, visibility 0.5s;
+    /* tersembunyi sampai pengguna mencoba menggeser gambar */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.bg-carousel.has-swiped .carousel-btn {
     opacity: 0.85;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 .carousel-btn:hover {

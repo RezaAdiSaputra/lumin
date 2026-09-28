@@ -178,6 +178,14 @@
             let current = 0;
             let autoplay;
 
+            // Tombol panah baru muncul setelah pengguna mencoba menggeser gambar
+            let hasSwiped = false;
+            function revealControls() {
+                if (hasSwiped) return;
+                hasSwiped = true;
+                track.classList.add('has-swiped');
+            }
+
             function showSlide(nextIndex) {
                 const items = slides();
                 items[current].classList.remove('is-active');
@@ -199,6 +207,47 @@
                 showSlide(current + 1);
                 restartAutoplay();
             });
+
+            // ---- Geser (swipe / drag) gambar ----
+            const SWIPE_THRESHOLD = 40;
+            let startX = 0, startY = 0, pointerId = null, moved = false;
+
+            track.addEventListener('dragstart', e => e.preventDefault());
+
+            track.addEventListener('pointerdown', e => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                if (e.target.closest('.carousel-btn')) return;
+                pointerId = e.pointerId;
+                startX = e.clientX;
+                startY = e.clientY;
+                moved = false;
+                clearInterval(autoplay);
+            });
+
+            track.addEventListener('pointermove', e => {
+                if (e.pointerId !== pointerId) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (!moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+                    moved = true;
+                    track.classList.add('is-dragging');
+                    try { track.setPointerCapture(pointerId); } catch (_) { }
+                }
+            });
+
+            function endDrag(e, cancelled) {
+                if (e.pointerId !== pointerId) return;
+                const dx = e.clientX - startX;
+                pointerId = null;
+                track.classList.remove('is-dragging');
+                if (!cancelled && moved && Math.abs(dx) > SWIPE_THRESHOLD) {
+                    showSlide(dx < 0 ? current + 1 : current - 1); // geser kiri = berikutnya
+                    revealControls();
+                }
+                restartAutoplay();
+            }
+            track.addEventListener('pointerup', e => endDrag(e, false));
+            track.addEventListener('pointercancel', e => endDrag(e, true));
 
             restartAutoplay();
         })();

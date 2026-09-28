@@ -1,18 +1,59 @@
-<section class="section section--surface" id="about">
-  <div class="container about-grid">
-    <div>
-      <span class="eyebrow">Who We Are</span>
-      <h2 class="section-title">Ideas Into Visual Experiences.</h2>
-    </div>
+<section class="company" id="about" aria-roledescription="carousel" aria-label="Tentang Lumintu">
+  <button class="slide-arrow slide-arrow--prev" type="button" aria-label="Slide sebelumnya">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="slide-arrow slide-arrow--next" type="button" aria-label="Slide berikutnya">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </button>
 
-    <div>
-      <p class="about-highlight">
-        We create visual experiences that connect ideas, brands, and audiences.
-      </p>
-      <p class="about-text">
-        LUMINTU hadir sebagai creative visual partner untuk kebutuhan event,
-        multimedia, creative production, documentation, dan visual design.
-      </p>
+  <div class="slides" data-reveal>
+    <div class="slides-track">
+
+      <!-- Slide 1: Our Company -->
+      <article class="slide" aria-roledescription="slide" aria-label="1 dari 2">
+        <div class="container container--narrow">
+          <h2 class="slide-title"><span>Our</span> Company</h2>
+          <h3 class="slide-sub"><span>Lumintu</span> Creative Visual</h3>
+          <p class="slide-text">
+            Lumintu Creative Visual is a strategic partner in the creative industry specializing in Event Management,
+            Exhibitions, Specialist Design, Multimedia Production, Documentation, Creative Agency services, and Company
+            Profiles. Backed by years of experience, we are dedicated to turning your vision into reality through
+            innovative, one-stop solutions.
+          </p>
+        </div>
+      </article>
+
+      <!-- Slide 2: Why Lumintu Creative -->
+      <article class="slide" aria-roledescription="slide" aria-label="2 dari 2">
+        <div class="container container--narrow">
+          <h2 class="slide-title"><span>Why</span> Lumintu Creative</h2>
+          <div class="why-cols">
+            <div class="why-col">
+              <h3><span>Integrated</span> Solution</h3>
+              <p>Starting from event management (EO), creative concepts, multimedia, production, booth design, and
+                social media.</p>
+            </div>
+            <div class="why-col">
+              <h3><span>Quality</span> Without Compromise</h3>
+              <p>We ensure every detail—from technical execution on the ground to visual aesthetics—meets high
+                standards.</p>
+            </div>
+            <div class="why-col">
+              <h3><span>Outcome-Based</span> Creativity</h3>
+              <p>We do not just create beautiful events, but events that drive impact for our clients' business growth.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
     </div>
+  </div>
+
+  <div class="slide-dots" role="tablist" aria-label="Pilih slide">
+    <button type="button" class="slide-dot is-active" role="tab" aria-label="Our Company" aria-selected="true"></button>
+    <button type="button" class="slide-dot" role="tab" aria-label="Why Lumintu Creative" aria-selected="false"></button>
   </div>
 </section>

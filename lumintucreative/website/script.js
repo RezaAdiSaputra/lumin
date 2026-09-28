@@ -5,16 +5,11 @@
 const sections = [
   ["navbar", "partials/navbar.html"],
   ["hero", "partials/hero.html"],
-  ["about", "partials/about.html"],
-  ["why-us", "partials/why-us.html"],
-  ["services", "partials/services.html"],
   ["portfolio", "partials/portfolio.html"],
-  ["visual-engineering", "partials/visual-engineering.html"],
-  ["booth-stage", "partials/booth-stage.html"],
-  ["creative-agency", "partials/creative-agency.html"],
-  ["location", "partials/location.html"],
+  ["about", "partials/about.html"],
+  ["services", "partials/services.html"],
   ["clients", "partials/clients.html"],
-  ["cta", "partials/cta.html"],
+  // ["location", "partials/location.html"],
   ["footer", "partials/footer.html"],
 ];
 
@@ -39,6 +34,9 @@ async function loadPartials() {
   initNavbarScroll();
   initNavbarSearch();
   initYear();
+  initSlider();
+  initServiceLinks();
+  initReveal();
   initPortfolio();
   initClients();
 }
@@ -172,107 +170,23 @@ function initNavbarSearch() {
     return;
 
   const searchItems = [
-    {
-      title: "Home / Beranda",
-      desc: "Halaman utama LUMINTU Creative Visual",
-      url: "#home",
-      tags: ["home", "beranda", "hero", "lumintu", "visual"],
-    },
-    {
-      title: "About Us",
-      desc: "Tentang kami & filosofi kreasi visual",
-      url: "#about",
-      tags: ["about", "tentang", "profil", "siapa kami", "ide"],
-    },
-    {
-      title: "Why Us",
-      desc: "Keunggulan memilih LUMINTU sebagai partner",
-      url: "#why-us",
-      tags: ["why", "kenapa", "keunggulan", "alasan", "kualitas"],
-    },
-    {
-      title: "Services",
-      desc: "Semua layanan event, multimedia & desain",
-      url: "#services",
-      tags: ["services", "layanan", "jasa", "service"],
-    },
-    {
-      title: "Event Production",
-      desc: "Tata panggung & visual experience event",
-      url: "#services",
-      tags: ["event", "acara", "panggung", "gathering", "konser"],
-    },
-    {
-      title: "Multimedia Production",
-      desc: "Video mapping, animasi 3D & motion graphics",
-      url: "#services",
-      tags: ["multimedia", "video", "animasi", "motion", "mapping", "3d"],
-    },
-    {
-      title: "Creative Design",
-      desc: "Branding visual, key visual & identitas brand",
-      url: "#services",
-      tags: ["creative", "kreatif", "desain", "design", "branding"],
-    },
-    {
-      title: "Portfolio",
-      desc: "Showcase proyek & dokumentasi karya terbaik",
-      url: "#portfolio",
-      tags: ["portfolio", "portofolio", "karya", "projek", "project", "galeri"],
-    },
-    {
-      title: "Location / Alamat & Maps",
-      desc: "Lokasi studio & kantor LUMINTU Creative Visual",
-      url: "#location",
-      tags: [
-        "location",
-        "lokasi",
-        "alamat",
-        "maps",
-        "peta",
-        "kantor",
-        "studio",
-        "gmaps",
-        "google maps",
-      ],
-    },
-    {
-      title: "Visual Engineering",
-      desc: "Integrasi teknologi visual canggih & panggung",
-      url: "#visual-engineering",
-      tags: ["visual", "engineering", "teknologi", "stage", "instalasi"],
-    },
-    {
-      title: "Clients",
-      desc: "Daftar klien & kolaborasi terpercaya",
-      url: "#clients",
-      tags: ["clients", "klien", "partner", "mitra", "kolaborasi"],
-    },
-    {
-      title: "Contact / WhatsApp",
-      desc: "Konsultasikan kebutuhan visual Anda (halo minlu)",
-      url: "#contact",
-      tags: [
-        "contact",
-        "kontak",
-        "whatsapp",
-        "wa",
-        "hubungi",
-        "pesan",
-        "minlu",
-      ],
-    },
+    { title: "Home / Beranda", desc: "Halaman utama LUMINTU Creative Visual", url: "#home",
+      tags: ["home", "beranda", "hero", "lumintu", "visual"] },
+    { title: "About Us / Our Company", desc: "Tentang kami & keunggulan LUMINTU", url: "#about",
+      tags: ["about", "tentang", "profil", "company", "why", "kenapa", "keunggulan", "kualitas"] },
+    { title: "Services", desc: "Semua layanan event, multimedia & desain", url: "#services",
+      tags: ["services", "layanan", "jasa", "service", "creative production", "exhibition", "digital agency", "documentation", "company profile", "event organizer"] },
+    { title: "Portfolio", desc: "Showcase proyek & dokumentasi karya terbaik", url: "#portfolio",
+      tags: ["portfolio", "portofolio", "karya", "projek", "project", "galeri"] },
+    { title: "Clients", desc: "Daftar klien & kolaborasi terpercaya", url: "#clients",
+      tags: ["clients", "klien", "partner", "mitra", "kolaborasi"] },
+    // Location dimatikan sementara
+    { title: "Contact / WhatsApp", desc: "Konsultasikan kebutuhan visual Anda (halo minlu)", url: "#contact",
+      tags: ["contact", "kontak", "whatsapp", "wa", "hubungi", "pesan", "minlu", "email", "instagram"] },
   ];
 
-  const openSearch = () => {
-    searchContainer.classList.add("is-open");
-    searchToggle.setAttribute("aria-label", "Tutup pencarian");
-    setTimeout(() => searchInput.focus(), 150);
-  };
-
+  // Search bar selalu tampil; ikon kaca pembesar hanya memfokuskan kolom input.
   closeSearch = () => {
-    searchContainer.classList.remove("is-open");
-    searchToggle.setAttribute("aria-label", "Buka pencarian");
     searchInput.value = "";
     searchDropdown.classList.remove("has-results");
     searchDropdown.innerHTML = "";
@@ -281,11 +195,7 @@ function initNavbarSearch() {
 
   searchToggle.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (searchContainer.classList.contains("is-open")) {
-      closeSearch();
-    } else {
-      openSearch();
-    }
+    searchInput.focus();
   });
 
   const renderResults = (query) => {
@@ -339,6 +249,10 @@ function initNavbarSearch() {
     });
   };
 
+  searchInput.addEventListener("focus", () => {
+    if (searchInput.value.trim()) renderResults(searchInput.value);
+  });
+
   searchInput.addEventListener("input", (e) => {
     renderResults(e.target.value);
   });
@@ -366,9 +280,7 @@ function initNavbarSearch() {
   // Tutup bila klik di luar area search
   document.addEventListener("click", (e) => {
     if (!searchContainer.contains(e.target)) {
-      if (searchContainer.classList.contains("is-open")) {
-        closeSearch();
-      }
+      searchDropdown.classList.remove("has-results");
     }
   });
 }
@@ -439,53 +351,33 @@ function renderPortfolioGrid(filter) {
       : portfolioData.filter((p) => p.category === filter);
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<p style="color:#888;grid-column:1/-1;padding:40px 0;">Belum ada project di kategori ini.</p>`;
+    grid.innerHTML = `<p style="color:#888;width:100%;padding:40px 0;text-align:center;">Belum ada project di kategori ini.</p>`;
     return;
   }
 
   grid.innerHTML = filtered
-    .map((item) => {
-      const sizeClass =
-        item.size === "large" ? "project--large" : "project--small";
+    .map((item, i) => {
       const cover = item.cover || item.image || "";
-      const hasImage = cover.trim() !== "";
-      const imgTag = hasImage
+      const imgTag = cover.trim() !== ""
         ? `<img src="${cover}" alt="${item.title}" loading="lazy">`
         : `<div class="project-placeholder-img"></div>`;
 
-      const imgCount = Array.isArray(item.images)
-        ? item.images.length
-        : cover
-          ? 1
-          : 0;
-
       return `
-      <article class="project ${sizeClass} project--clickable"
-               data-portfolio-id="${item.id}"
-               tabindex="0"
-               role="button"
+      <article class="project project--clickable" data-reveal style="--d:${(i % 3) * 90}ms"
+               data-portfolio-id="${item.id}" tabindex="0" role="button"
                aria-label="Lihat detail: ${item.title}">
         ${imgTag}
         <div class="project-overlay">
           <span class="project-category">${item.category || ""}</span>
           <h3>${item.title}</h3>
-          <span class="project-view-hint">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            ${imgCount > 1 ? imgCount + " Foto" : "Lihat Detail"}
-          </span>
         </div>
-      </article>
-    `;
+      </article>`;
     })
     .join("");
 
-  // Event listener tiap card
   grid.querySelectorAll(".project--clickable").forEach((card) => {
     const openModal = () => {
-      const id = card.dataset.portfolioId;
-      const item = portfolioData.find((p) => p.id === id);
+      const item = portfolioData.find((p) => p.id === card.dataset.portfolioId);
       if (item) openPortfolioModal(item);
     };
     card.addEventListener("click", openModal);
@@ -497,18 +389,16 @@ function renderPortfolioGrid(filter) {
     });
   });
 
-  // Animasi masuk card
-  requestAnimationFrame(() => {
-    grid.querySelectorAll(".project--clickable").forEach((card, i) => {
-      card.style.opacity = "0";
-      card.style.transform = "translateY(18px)";
-      setTimeout(() => {
-        card.style.transition = "opacity 0.35s ease, transform 0.35s ease";
-        card.style.opacity = "1";
-        card.style.transform = "translateY(0)";
-      }, i * 70);
-    });
-  });
+  observeReveal(grid);
+}
+
+function setPortfolioFilter(filter) {
+  const container = document.getElementById("portfolio-filters");
+  if (!container) return;
+  container.querySelectorAll(".pf-tab").forEach((b) =>
+    b.classList.toggle("pf-tab--active", b.dataset.filter === filter));
+  portfolioCurrentFilter = filter;
+  renderPortfolioGrid(filter);
 }
 
 function initPortfolioFilters() {
@@ -682,23 +572,131 @@ async function initClients() {
     const items = await res.json();
 
     if (!Array.isArray(items) || items.length === 0) {
-      grid.innerHTML = `<p style="color:#888;grid-column:1/-1">Belum ada client. Tambahkan di data/clients.json.</p>`;
+      grid.innerHTML = `<p style="color:#888;grid-column:1/-1;text-align:center">Belum ada client. Tambahkan di data/clients.json.</p>`;
       return;
     }
 
     grid.innerHTML = items
-      .map((item) => {
+      .map((item, i) => {
         const hasLogo = item.logo && item.logo.trim() !== "";
         const inner = hasLogo
           ? `<img src="${item.logo}" alt="Logo ${item.name}" loading="lazy" class="client-logo-img">`
-          : `<span>${item.name}</span>`;
-        return `<div class="client-logo" title="${item.name}">${inner}</div>`;
+          : `<span class="client-name">${item.name}</span>`;
+        return `<div class="client-logo" data-reveal style="--d:${(i % 6) * 60}ms" title="${item.name}">${inner}</div>`;
       })
       .join("");
+    observeReveal(grid);
   } catch (err) {
     console.error("Clients loader error:", err);
-    grid.innerHTML = `<p style="color:#888;grid-column:1/-1">Gagal memuat clients. Periksa file data/clients.json.</p>`;
+    grid.innerHTML = `<p style="color:#888;grid-column:1/-1;text-align:center">Gagal memuat clients. Periksa file data/clients.json.</p>`;
   }
+}
+
+/* =========================================================
+   SLIDER — Our Company / Why Lumintu Creative
+   ========================================================= */
+function initSlider() {
+  const root = document.querySelector(".company");
+  if (!root) return;
+  const track = root.querySelector(".slides-track");
+  const slides = root.querySelectorAll(".slide");
+  const dots = root.querySelectorAll(".slide-dot");
+  const prev = root.querySelector(".slide-arrow--prev");
+  const next = root.querySelector(".slide-arrow--next");
+  if (!track || slides.length < 2) return;
+
+  let index = 0;
+  let timer = null;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const go = (i) => {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d, n) => {
+      d.classList.toggle("is-active", n === index);
+      d.setAttribute("aria-selected", n === index ? "true" : "false");
+    });
+    slides.forEach((s, n) => s.setAttribute("aria-hidden", n === index ? "false" : "true"));
+  };
+  const stop = () => { clearInterval(timer); timer = null; };
+  const start = () => {
+    if (reduce) return;
+    stop();
+    timer = setInterval(() => go(index + 1), 7000);
+  };
+
+  prev && prev.addEventListener("click", () => { go(index - 1); start(); });
+  next && next.addEventListener("click", () => { go(index + 1); start(); });
+  dots.forEach((d, n) => d.addEventListener("click", () => { go(n); start(); }));
+  root.addEventListener("mouseenter", stop);
+  root.addEventListener("mouseleave", start);
+  root.addEventListener("focusin", stop);
+  root.addEventListener("focusout", start);
+
+  // Swipe di layar sentuh
+  let startX = null;
+  root.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; stop(); }, { passive: true });
+  root.addEventListener("touchend", (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 45) go(index + (dx < 0 ? 1 : -1));
+    startX = null;
+    start();
+  });
+
+  go(0);
+  start();
+}
+
+/* Klik kartu layanan -> buka portfolio dengan kategori yang sama */
+function initServiceLinks() {
+  document.querySelectorAll("[data-filter-link]").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      e.preventDefault();
+      setPortfolioFilter(card.dataset.filterLink);
+      const target = document.getElementById("portfolio");
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+}
+
+/* =========================================================
+   ANIMASI POP UP (bawah -> atas) untuk semua section
+   Elemen dengan atribut data-reveal akan naik saat masuk layar.
+   ========================================================= */
+let revealObserver = null;
+
+function observeReveal(root = document) {
+  const targets = root.querySelectorAll("[data-reveal]:not(.is-revealed)");
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-revealed"));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -3% 0px" },
+    );
+  }
+  targets.forEach((el) => revealObserver.observe(el));
+}
+
+function initReveal() {
+  // Tambahkan animasi otomatis ke blok besar yang belum diberi atribut
+  document.querySelectorAll(
+    "#location .section-heading, #location .location-card, #location .location-map-card"
+  ).forEach((el, i) => {
+    el.setAttribute("data-reveal", "");
+    el.style.setProperty("--d", `${(i % 2) * 120}ms`);
+  });
+  observeReveal();
 }
 
 document.addEventListener("DOMContentLoaded", loadPartials);

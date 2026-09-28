@@ -2,8 +2,7 @@
   {
     "id": "proj_1",
     "title": "Wisuda Hari Sabtu",
-    "category": "Event Documentation",
-    "size": "large",
+    "category": "Documentation",
     "cover": "assets/images/01.jpeg",
     "description": "Dokumentasi lengkap acara wisuda dengan pendekatan visual storytelling yang hangat dan penuh momen emosional. Setiap foto dirancang untuk menangkap kebanggaan dan kebahagiaan para wisudawan.",
     "images": [
@@ -15,8 +14,7 @@
   {
     "id": "proj_2",
     "title": "Yearbook SMAN 1 2024",
-    "category": "Yearbook",
-    "size": "small",
+    "category": "Documentation",
     "cover": "assets/images/yearbook-1.jpg",
     "description": "Desain dan produksi buku tahunan eksklusif dengan layout premium, potret personal, dan dokumentasi momen terbaik selama setahun.",
     "images": [
@@ -28,8 +26,7 @@
   {
     "id": "proj_3",
     "title": "Booth Pameran Otomotif",
-    "category": "3D Booth & Stage",
-    "size": "small",
+    "category": "Exhibition Service",
     "cover": "assets/images/booth3d-1.jpg",
     "description": "Desain dan produksi booth 3D untuk pameran otomotif nasional. Konsep futuristik dengan pencahayaan dramatis dan struktur moduler yang menarik perhatian pengunjung.",
     "images": [
@@ -41,8 +38,7 @@
   {
     "id": "proj_4",
     "title": "Branding Identitas Visual",
-    "category": "Creative Agency",
-    "size": "large",
+    "category": "Digital Agency",
     "cover": "assets/images/branding-1.jpg",
     "description": "Pengembangan identitas visual komprehensif mulai dari logo, color palette, typography, hingga panduan penggunaan brand untuk berbagai media.",
     "images": [
@@ -55,7 +51,6 @@
     "id": "proj_5",
     "title": "Company Profile PT Maju",
     "category": "Company Profile",
-    "size": "large",
     "cover": "assets/images/companyprofile-1.jpg",
     "description": "Produksi video company profile profesional dengan narasi kuat, sinematografi berkualitas tinggi, dan editing yang mencerminkan nilai serta visi perusahaan.",
     "images": [
@@ -67,8 +62,7 @@
   {
     "id": "proj_6",
     "title": "Konser Musik Nusantara",
-    "category": "Multimedia Production",
-    "size": "small",
+    "category": "Creative Production",
     "cover": "assets/images/konser-1.jpg",
     "description": "Produksi multimedia lengkap untuk konser musik berskala besar — mulai dari video mapping, LED wall content, motion graphics, hingga sistem tata suara dan cahaya terintegrasi.",
     "images": [
@@ -81,7 +75,6 @@
     "id": "proj_7",
     "title": "Gala Dinner Perusahaan",
     "category": "Event Organizer",
-    "size": "small",
     "cover": "assets/images/galadinner-1.jpg",
     "description": "Penyelenggaraan gala dinner eksklusif untuk 500 tamu korporat, meliputi dekorasi venue, entertainment, rundown acara, hingga dokumentasi profesional.",
     "images": [
