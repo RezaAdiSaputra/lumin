@@ -1,0 +1,604 @@
+@font-face {
+    font-family: 'Resedia';
+    src: url('fonts/Rasedia-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'OliveraVisual';
+    src: url('fonts/Olivera_Demo.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+/* ============================================================
+           RESET & BASE
+           ============================================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --accent: #f8d01f;
+    --bg: #000000;
+    --bg-card: #0d0d0d;
+    --bg-hover: #1a1a1a;
+    --border: rgba(248, 208, 31, 0.18);
+    --shadow: rgba(248, 208, 31, 0.12);
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--accent);
+    min-height: 100vh;
+    padding: 0 1rem;
+    overflow-x: hidden;
+    font-family: 'Playfair Display', serif;
+    /* fallback */
+}
+
+/* ============================================================
+           BACKGROUND GLOW EFFECT
+           ============================================================ */
+body::before {
+    content: '';
+    position: fixed;
+    top: -40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(248, 208, 31, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================================
+           CONTAINER
+           ============================================================ */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+/* ============================================================
+           BACKGROUND CAROUSEL
+   ============================================================ */
+.bg-carousel {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    height: clamp(180px, 28vw, 320px);
+    overflow: hidden;
+    z-index: 0;
+    touch-action: pan-y;
+    /* scroll vertikal halaman tetap jalan, geser horizontal dipakai untuk slide */
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.bg-carousel.is-dragging {
+    cursor: grabbing;
+}
+
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.carousel-slide.is-active {
+    opacity: 1;
+}
+
+/* CAROUSEL CONTROLS */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(248, 208, 31, 0.45);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.42);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 4;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: transform var(--transition), background var(--transition), border-color var(--transition), opacity 0.5s ease, visibility 0.5s;
+    /* tersembunyi sampai pengguna mencoba menggeser gambar */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.bg-carousel.has-swiped .carousel-btn {
+    opacity: 0.85;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.carousel-btn:hover {
+    background: rgba(248, 208, 31, 0.16);
+    border-color: var(--accent);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-btn:active {
+    transform: translateY(-50%) scale(0.96);
+}
+
+.carousel-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+}
+
+.carousel-btn--prev {
+    left: clamp(20px, 3.5vw, 45px);
+}
+
+.carousel-btn--next {
+    right: clamp(20px, 3.5vw, 45px);
+}
+
+.carousel-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 400px) {
+    .carousel-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .carousel-btn svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .carousel-btn--prev {
+        left: 8px;
+    }
+
+    .carousel-btn--next {
+        right: 8px;
+    }
+}
+
+/* gradasi biar carousel nyatu mulus ke background hitam */
+.bg-carousel-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.45) 55%, var(--bg) 100%);
+    pointer-events: none;
+}
+
+/* ============================================================
+           HEADER – NAMA & TAGLINE
+   ============================================================ */
+.header {
+    display: flow-root;
+    /* mencegah margin avatar "membocor" ke header */
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.8s ease both;
+}
+
+/* AVATAR (opsional) — sengaja ditarik naik supaya bagian tengahnya
+           persis berada di batas bawah background carousel */
+.avatar-wrap {
+    margin-top: calc(clamp(85px, 22vw, 135px) / -2);
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.avatar {
+    width: clamp(85px, 22vw, 135px);
+    height: clamp(85px, 22vw, 135px);
+    border-radius: 100px;
+    object-fit: cover;
+    border: none;
+    box-shadow: 0 0 36px rgba(248, 208, 31, 0.2);
+}
+
+.avatar-placeholder {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    margin: 0 auto;
+}
+
+.avatar-placeholder svg {
+    width: 40px;
+    height: 40px;
+    opacity: 0.35;
+    fill: var(--accent);
+}
+
+/* NAMA – font Resedia */
+.site-name {
+    font-family: 'Resedia';
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    line-height: 0.85;
+    text-shadow:
+        0 0 40px rgba(248, 208, 31, 0.35),
+        0 0 80px rgba(248, 208, 31, 0.12);
+}
+
+/* TAGLINE – font Olivera Visual */
+.site-tagline {
+    font-family: 'OliveraVisual';
+    font-size: clamp(1.5rem, 3vw, 1.1rem);
+    font-weight: 300;
+    font-style: normal;
+    color: #ffffff;
+    letter-spacing: 0.35em;
+    text-transform: lowercase;
+    margin-top: 0.2rem;
+    opacity: 0.75;
+}
+
+/* BIO */
+.site-bio {
+    font-family: 'Montserrat';
+    font-size: clamp(0.72rem, 2.5vw, 0.82rem);
+    font-weight: 500;
+    color: #ffffffb3;
+    letter-spacing: 0.15em;
+    margin-top: 1rem;
+    text-transform: uppercase;
+    font-style: normal;
+    line-height: 1.6;
+}
+
+/* DIVIDER */
+.divider {
+    width: 48px;
+    height: 1.5px;
+    transform: translateY(-10px);
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 1.4rem auto 0;
+    border: none;
+}
+
+/* ============================================================
+           LINK CARDS
+   ============================================================ */
+.links {
+    width: 85%;
+    max-width: 430px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.7rem;
+    /* Lebih berjarak */
+}
+
+.link-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: clamp(0.15em, 2vw, 1.10rem);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--accent);
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+    animation: fadeUp 0.7s ease both;
+    width: 100%;
+}
+
+.link-card:nth-child(1) {
+    animation-delay: 0.15s;
+}
+
+.link-card:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+.link-card:nth-child(3) {
+    animation-delay: 0.35s;
+}
+
+.link-card:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+/* shimmer overlay */
+.link-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg,
+            transparent 30%,
+            rgba(248, 208, 31, 0.06) 50%,
+            transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.55s ease;
+}
+
+.link-card:hover::before {
+    transform: translateX(100%);
+}
+
+.link-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(248, 208, 31, 0.55);
+    box-shadow: 0 8px 32px rgba(248, 208, 31, 0.14);
+    background: var(--bg-hover);
+}
+
+.link-card:active {
+    transform: translateY(-1px);
+}
+
+/* ICON – Lebih Kecil */
+.link-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(248, 208, 31, 0.08);
+    border: 1px solid var(--border);
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.link-card:hover .link-icon {
+    background: rgba(248, 208, 31, 0.15);
+    border-color: rgba(248, 208, 31, 0.5);
+}
+
+.link-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--accent);
+}
+
+/* LABEL – Lebih Kecil & Proporsional */
+.link-label {
+    flex: 1;
+    font-family: 'Inter', 'Playfair Display', sans-serif;
+    font-size: clamp(0.82rem, 2.2vw, 0.88rem);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* ARROW */
+.link-arrow {
+    width: 15px;
+    height: 15px;
+    opacity: 0.4;
+    transition: opacity var(--transition), transform var(--transition);
+    fill: var(--accent);
+}
+
+.link-card:hover .link-arrow {
+    opacity: 0.9;
+    transform: translateX(2px);
+}
+
+/* ============================================================
+           PLATFORM BRAND COLORS
+   ============================================================ */
+
+/* WhatsApp – hijau #ffffffff */
+.link-card[data-platform="whatsapp"] {
+    --card-color: #25D366;
+    border-color: rgba(37, 211, 102, 0.2);
+    color: #ffffffff;
+}
+
+.link-card[data-platform="whatsapp"] .link-icon {
+    background: rgba(37, 211, 102, 0.1);
+    border-color: rgba(37, 211, 102, 0.25);
+}
+
+.link-card[data-platform="whatsapp"] .link-icon svg {
+    fill: #25D366;
+}
+
+.link-card[data-platform="whatsapp"] .link-label {
+    color: #25D366;
+}
+
+.link-card[data-platform="whatsapp"] .link-arrow {
+    fill: #25D366;
+}
+
+.link-card[data-platform="whatsapp"]::before {
+    background: linear-gradient(105deg, transparent 30%, rgba(37, 211, 102, 0.07) 50%, transparent 70%);
+}
+
+.link-card[data-platform="whatsapp"]:hover {
+    border-color: rgba(37, 211, 102, 0.55);
+    box-shadow: 0 8px 32px rgba(37, 211, 102, 0.15);
+}
+
+.link-card[data-platform="whatsapp"]:hover .link-icon {
+    background: rgba(37, 211, 102, 0.18);
+    border-color: rgba(37, 211, 102, 0.5);
+}
+
+/* Instagram – gradient pink/purple */
+.link-card[data-platform="instagram"] {
+    border-color: rgba(225, 48, 108, 0.2);
+    color: #e1306c;
+}
+
+.link-card[data-platform="instagram"] .link-icon {
+    background: rgba(225, 48, 108, 0.1);
+    border-color: rgba(225, 48, 108, 0.25);
+}
+
+.link-card[data-platform="instagram"] .link-icon svg {
+    fill: url(#ig-gradient);
+}
+
+.link-card[data-platform="instagram"] .link-label {
+    color: #ffffff;
+    background: none;
+    -webkit-text-fill-color: #ffffff;
+}
+
+.link-card[data-platform="instagram"] .link-arrow {
+    fill: #e1306c;
+}
+
+.link-card[data-platform="instagram"]::before {
+    background: linear-gradient(105deg, transparent 30%, rgba(225, 48, 108, 0.06) 50%, transparent 70%);
+}
+
+.link-card[data-platform="instagram"]:hover {
+    border-color: rgba(225, 48, 108, 0.55);
+    box-shadow: 0 8px 32px rgba(225, 48, 108, 0.15);
+}
+
+.link-card[data-platform="instagram"]:hover .link-icon {
+    background: rgba(225, 48, 108, 0.18);
+    border-color: rgba(225, 48, 108, 0.5);
+}
+
+/* TikTok – cyan #69C9D0 + pink #EE1D52 */
+.link-card[data-platform="tiktok"] {
+    border-color: rgba(105, 201, 208, 0.2);
+    color: #69C9D0;
+}
+
+.link-card[data-platform="tiktok"] .link-icon {
+    background: rgba(105, 201, 208, 0.1);
+    border-color: rgba(105, 201, 208, 0.25);
+}
+
+.link-card[data-platform="tiktok"] .link-icon svg {
+    fill: #69C9D0;
+}
+
+.link-card[data-platform="tiktok"] .link-label {
+    color: #ffffff;
+    background: none;
+    -webkit-text-fill-color: #ffffff;
+}
+
+.link-card[data-platform="tiktok"] .link-arrow {
+    fill: #69C9D0;
+}
+
+.link-card[data-platform="tiktok"]::before {
+    background: linear-gradient(105deg, transparent 30%, rgba(105, 201, 208, 0.07) 50%, transparent 70%);
+}
+
+.link-card[data-platform="tiktok"]:hover {
+    border-color: rgba(105, 201, 208, 0.55);
+    box-shadow: 0 8px 32px rgba(105, 201, 208, 0.13);
+}
+
+.link-card[data-platform="tiktok"]:hover .link-icon {
+    background: rgba(105, 201, 208, 0.18);
+    border-color: rgba(105, 201, 208, 0.5);
+}
+
+/* ============================================================
+           FOOTER
+   ============================================================ */
+.footer {
+    width: 100%;
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+    padding: 0.25rem 0 0.5rem;
+    text-align: center;
+    font-family: 'Inter';
+    font-size: clamp(0.62rem, 1.8vw, 0.75rem);
+    line-height: 1.5;
+    letter-spacing: clamp(0.06em, 0.12vw, 0.12em);
+    color: rgba(230, 224, 224, 0.702);
+}
+
+/* ============================================================
+           ANIMATIONS
+   ============================================================ */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* WhatsApp label override – putih */
+.link-card[data-platform="whatsapp"] .link-label {
+    color: #ffffff;
+}

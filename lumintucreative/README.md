@@ -1,11 +1,17 @@
-# Lumintu - Static HTML
-
-Versi ini sudah diubah dari PHP menjadi website static HTML, sehingga tidak membutuhkan PHP runtime.
+# LUMINTU Creative Visual
 
 Struktur:
-- index.html
-- style.css
-- fonts/
-- img/
+- index.html        -> halaman utama (website company profile)
+- style.css, script.js, partials/, data/, assets/, fonts/
+- linktree/         -> halaman link (WhatsApp, Instagram, TikTok), dibuka lewat /linktree/
 
-Untuk Vercel, upload/push seluruh isi folder ini ke repository dan pastikan Root Directory menunjuk ke folder yang berisi index.html.
+Karena section dimuat memakai `fetch()`, jalankan lewat local server
+(Live Server / `python -m http.server`), jangan buka lewat `file://`.
+
+Vercel: Root Directory menunjuk ke folder ini (yang berisi index.html).
+
+Website template terpisah (dibuka dari menu Layanan > Website Kami):
+- event/      -> template halaman Event
+- yearbook/   -> template halaman Yearbook
+- agency/     -> template halaman Agency
+Gaya bersama ada di assets/template-sites.css. Edit teks/foto langsung di index.html masing-masing.

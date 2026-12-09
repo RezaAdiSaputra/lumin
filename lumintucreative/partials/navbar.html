@@ -1,0 +1,51 @@
+<header class="site-nav" id="siteNav">
+  <div class="container nb-inner">
+    <a class="logo" href="#home" aria-label="LUMINTU Beranda">
+      <span class="logo-main">LUMINTU</span>
+      <span class="logo-sub">Creative Visual</span>
+    </a>
+
+    <div class="nb-backdrop" id="nbBackdrop"></div>
+
+    <div class="nb-panel" id="nbPanel">
+      <div class="nb-panel-head">
+        <a class="logo" href="#home" aria-label="LUMINTU Beranda">
+          <span class="logo-main">LUMINTU</span>
+          <span class="logo-sub">Creative Visual</span>
+        </a>
+        <button class="nb-close" id="nbClose" type="button" aria-label="Tutup menu">&times;</button>
+      </div>
+
+      <nav class="nb-nav" aria-label="Navigasi utama">
+        <ul class="nb-links">
+          <li><a class="nb-link" href="#home" data-spy="home">Beranda</a></li>
+          <li><a class="nb-link" href="#about" data-spy="about">Tentang</a></li>
+
+          <li class="nb-has-sub" data-spy-group="services">
+            <button class="nb-link nb-sub-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+              Layanan
+              <svg class="nb-chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="currentColor"/></svg>
+            </button>
+            <!-- Website berbeda (template): folder event/, yearbook/, agency/ -->
+            <ul class="nb-menu">
+              <li><a href="event/">Event</a></li>
+              <li><a href="yearbook/">Yearbook</a></li>
+              <li><a href="agency/">Agency</a></li>
+            </ul>
+          </li>
+
+          <li><a class="nb-link" href="#contact" data-spy="contact">Kontak</a></li>
+          <li><a class="nb-link" href="#portfolio" data-spy="portfolio">Project</a></li>
+        </ul>
+      </nav>
+
+      <a class="nb-cta" href="https://wa.me/6285117730240?text=halo%20minlu" target="_blank"
+        rel="noopener noreferrer">Hubungi Kami</a>
+    </div>
+
+    <button class="nb-toggle" id="nbToggle" type="button" aria-expanded="false" aria-controls="nbPanel"
+      aria-label="Buka menu">
+      <span class="nb-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>

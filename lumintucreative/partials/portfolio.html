@@ -1,0 +1,67 @@
+<section class="section section--light" id="portfolio">
+  <div class="container container--narrow">
+    <h2 class="title-line" data-reveal>Our Works Portofolio</h2>
+
+    <!-- Filter kategori (sesuai desain). Nilai data-filter harus sama dengan "category" di data/portfolio.json -->
+    <div class="portfolio-filters" id="portfolio-filters" data-reveal style="--d:100ms">
+      <button class="pf-tab pf-tab--active" data-filter="all">All</button>
+      <button class="pf-tab" data-filter="Documentation">Documentation</button>
+      <button class="pf-tab" data-filter="Creative Production">Creative Production</button>
+      <button class="pf-tab" data-filter="Digital Agency">Digital Agency</button>
+      <button class="pf-tab" data-filter="Company Profile">Company Profile</button>
+      <button class="pf-tab" data-filter="Event Organizer">Event Organizer</button>
+      <button class="pf-tab" data-filter="Exhibition Service">Exhibition Service</button>
+    </div>
+
+    <!-- Grid 3 kolom, dimuat otomatis dari data/portfolio.json -->
+    <div class="portfolio-grid" id="portfolio-grid">
+      <div class="project portfolio-skeleton"></div>
+      <div class="project portfolio-skeleton"></div>
+      <div class="project portfolio-skeleton"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO DETAIL MODAL ===== -->
+<div class="pmodal-backdrop" id="portfolioModal" role="dialog" aria-modal="true" aria-label="Detail Project" hidden>
+  <div class="pmodal">
+    <button class="pmodal-close" id="portfolioModalClose" aria-label="Tutup">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="pmodal-gallery">
+      <div class="pmodal-main-img-wrap">
+        <img src="" alt="" class="pmodal-main-img" id="pmodalMainImg">
+        <button class="pmodal-nav pmodal-nav--prev" id="pmodalPrev" aria-label="Foto sebelumnya">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="pmodal-nav pmodal-nav--next" id="pmodalNext" aria-label="Foto berikutnya">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <div class="pmodal-counter" id="pmodalCounter">1 / 1</div>
+      </div>
+      <div class="pmodal-thumbs" id="pmodalThumbs"></div>
+    </div>
+
+    <div class="pmodal-info">
+      <span class="pmodal-category" id="pmodalCategory"></span>
+      <h2 class="pmodal-title" id="pmodalTitle"></h2>
+      <p class="pmodal-desc" id="pmodalDesc"></p>
+      <div class="pmodal-meta" id="pmodalMeta"></div>
+      <a href="https://wa.me/6285117730240?text=halo%20minlu%2C%20saya%20tertarik%20dengan%20layanan%20ini"
+        target="_blank" rel="noopener noreferrer" class="btn btn--primary pmodal-cta" id="pmodalCta">
+        Konsultasikan Project Ini
+      </a>
+    </div>
+  </div>
+</div>
