@@ -993,7 +993,7 @@ body {
   padding: 0.30em 0.7em;
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: clamp(2rem, 2.3vw, 1.9rem);
+  font-size: clamp(1rem, 2.3vw, 2rem);
   font-weight: 700;
   line-height: 1.1;
   background: url("assets/images/tape-kuning.png") center / 100% 100% no-repeat;
@@ -1610,13 +1610,31 @@ body {
     padding: 64px 0;
   }
 
+  .hero {
+    padding: 120px 20px 72px;
+  }
+
+  .hero-tape {
+    font-size: clamp(1rem, 3.6vw, 1.4rem);
+    padding: 0.32em 0.72em;
+  }
+
   .hero-bottom {
     flex-direction: column;
     align-items: flex-start;
+    gap: 18px;
+    margin-top: 36px;
   }
 
   .hero-copy {
     max-width: 100%;
+    font-size: 0.92rem;
+  }
+
+  .hero-btn {
+    padding: 12px 22px;
+    font-size: 0.95rem;
+    line-height: 1.2;
   }
 }
 
@@ -1650,8 +1668,23 @@ body {
     height: 54px;
   }
 
+  .hero-kicker {
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+  }
+
   .hero-title {
     white-space: normal;
+    font-size: clamp(2.8rem, 13.5vw, 3.8rem);
+  }
+
+  .hero-tape {
+    font-size: clamp(0.92rem, 4.2vw, 1.2rem);
+    padding: 0.32em 0.72em;
+  }
+
+  .hero-btn {
+    padding: 11px 20px;
+    font-size: 0.9rem;
   }
 }
 
